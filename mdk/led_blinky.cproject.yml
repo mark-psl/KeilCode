@@ -1,0 +1,162 @@
+project:
+  packs:
+    - pack: ARM::CMSIS@^5.6.0
+    - pack: NXP::MK64F12_DFP@^14.0.0
+    - pack: ARM::CMSIS-NN@^4.0.0
+    - pack: ARM::CMSIS-DSP@^1.10.1
+  setups:
+    - setup: Options for led_blinky_debug
+      for-context: +led_blinky_debug
+      processor:
+        fpu: sp
+      add-path:
+        - .
+      debug: "on"
+      define:
+        - DEBUG
+        - CPU_MK64FN1M0VLL12
+        - FRDM_K64F
+        - FREEDOM
+        - MCUXPRESSO_SDK
+        - __MICROLIB
+      define-asm:
+        - DEBUG
+        - __MICROLIB
+      misc:
+        - C:
+            - -std=c99
+          C-CPP:
+            - -fno-rtti
+            - -funsigned-char
+            - -fshort-enums
+            - -fshort-wchar
+            - -ffunction-sections
+            - -Wno-packed
+            - -Wno-missing-variable-declarations
+            - -Wno-missing-prototypes
+            - -Wno-missing-noreturn
+            - -Wno-sign-conversion
+            - -Wno-nonportable-include-path
+            - -Wno-reserved-id-macro
+            - -Wno-unused-macros
+            - -Wno-documentation-unknown-command
+            - -Wno-documentation
+            - -Wno-license-management
+            - -Wno-parentheses-equality
+            - -fno-common  -fdata-sections  -ffreestanding  -fno-builtin  -mthumb
+          CPP:
+            - -xc++
+            - -std=c++11
+            - -fno-exceptions
+          ASM:
+            - -masm=auto
+          Link:
+            - --library_type=microlib
+            - --map
+            - --load_addr_map_info
+            - --xref
+            - --callgraph
+            - --symbols
+            - --info sizes
+            - --info totals
+            - --info unused
+            - --info veneers
+            - --remove --keep=*(.FlashConfig) --entry=Reset_Handler
+            - --strict
+            - --diag_suppress=6314
+            - --summary_stderr
+            - --info summarysizes
+    - setup: Options for led_blinky_release
+      for-context: +led_blinky_release
+      processor:
+        fpu: sp
+      add-path:
+        - .
+      debug: "off"
+      define:
+        - NDEBUG
+        - CPU_MK64FN1M0VLL12
+        - FRDM_K64F
+        - FREEDOM
+        - MCUXPRESSO_SDK
+        - __MICROLIB
+      define-asm:
+        - NDEBUG
+        - __MICROLIB
+      misc:
+        - C:
+            - -std=c99
+          C-CPP:
+            - -fno-rtti
+            - -funsigned-char
+            - -fshort-enums
+            - -fshort-wchar
+            - -ffunction-sections
+            - -Wno-packed
+            - -Wno-missing-variable-declarations
+            - -Wno-missing-prototypes
+            - -Wno-missing-noreturn
+            - -Wno-sign-conversion
+            - -Wno-nonportable-include-path
+            - -Wno-reserved-id-macro
+            - -Wno-unused-macros
+            - -Wno-documentation-unknown-command
+            - -Wno-documentation
+            - -Wno-license-management
+            - -Wno-parentheses-equality
+            - -fno-common  -fdata-sections  -ffreestanding  -fno-builtin  -mthumb
+          CPP:
+            - -xc++
+            - -std=c++11
+            - -fno-exceptions
+          ASM:
+            - -masm=auto
+          Link:
+            - --library_type=microlib
+            - --map
+            - --load_addr_map_info
+            - --xref
+            - --callgraph
+            - --symbols
+            - --info sizes
+            - --info totals
+            - --info unused
+            - --info veneers
+            - --remove --keep=*(.FlashConfig) --entry=Reset_Handler
+            - --strict
+            - --diag_suppress=6314
+            - --summary_stderr
+            - --info summarysizes
+  linker:
+    - script: MK64FN1M0xxx12_flash.scf
+  groups:
+    - group: source
+      files:
+        - file: led_blinky.c
+    - group: board
+      files:
+        - file: pin_mux.c
+        - file: pin_mux.h
+        - file: board.c
+        - file: board.h
+        - file: clock_config.c
+        - file: clock_config.h
+    - group: doc
+      files:
+        - file: readme.txt
+  components:
+    - component: NXP::Device:SDK Utilities:debug_console_lite
+    - component: NXP::Device:SDK Utilities:assert_lite
+    - component: NXP::Device:SDK Drivers:gpio
+    - component: NXP::Device:SDK Drivers:flash
+    - component: NXP::Device:SDK Drivers:clock
+    - component: NXP::Device:SDK Drivers:port
+    - component: NXP::Device:SDK Drivers:uart
+    - component: NXP::Device:SDK Drivers:smc
+    - component: NXP::Device:CMSIS:MK64F12_header
+    - component: NXP::Device:SDK Drivers:uart_adapter
+    - component: NXP::Device:SDK Drivers:common
+    - component: NXP::Device:SDK Drivers:lists
+    - component: NXP::Device:Startup
+    - component: ARM::CMSIS:CORE
+    - component: NXP::Device:CMSIS:MK64F12_system

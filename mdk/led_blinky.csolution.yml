@@ -1,0 +1,27 @@
+solution:
+  created-by: uv2csolution@1.6.0
+  created-for: CMSIS-Toolbox@2.12.0
+  compiler: AC6
+  target-types:
+    - type: led_blinky_debug
+      device: MK64FN1M0VLL12
+      optimize: debug
+      target-set:
+        - set:
+          images:
+            - project-context: led_blinky
+          debugger:
+            name: CMSIS-DAP@pyOCD
+            clock: 10000000
+            protocol: swd
+            telnet:
+              - mode: console
+    - type: led_blinky_release
+      device: MK64FN1M0VLL12
+      optimize: size
+      target-set:
+        - set:
+          images:
+            - project-context: led_blinky
+  projects:
+    - project: led_blinky.cproject.yml
